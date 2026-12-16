@@ -1,85 +1,208 @@
 
 
+// дз 4
+
+
+const rock = document.querySelector("#rock");
+const scissors = document.querySelector("#scissors");
+const paper = document.querySelector("#paper");
+const reset = document.querySelector("#reset");
+
+const playerText = document.querySelector("#player");
+const computerText = document.querySelector("#computer");
+const result = document.querySelector("#result");
+const scoreText = document.querySelector("#score");
+const roundsText = document.querySelector("#rounds");
+const history = document.querySelector("#history");
+
+let choices = ["Камень", "Ножницы", "Бумага"];
+
+let playerScore = 0;
+let computerScore = 0;
+let rounds = 0;
+
+function play(playerChoice) {
+
+    let random = Math.floor(Math.random() * choices.length);
+    let computerChoice = choices[random];
+
+    playerText.textContent = "Твой выбор: " + playerChoice;
+    computerText.textContent = "Выбор компьютера: " + computerChoice;
+
+    let roundResult = "";
+
+    if (playerChoice === computerChoice) {
+
+        roundResult = "Ничья!";
+        result.className = "draw";
+
+    } else if (
+        (playerChoice === "Камень" && computerChoice === "Ножницы") ||
+        (playerChoice === "Ножницы" && computerChoice === "Бумага") ||
+        (playerChoice === "Бумага" && computerChoice === "Камень")
+    ) {
+
+        roundResult = "Ты победил!";
+        playerScore++;
+        result.className = "win";
+
+    } else {
+
+        roundResult = "Компьютер победил!";
+        computerScore++;
+        result.className = "lose";
+    }
+
+    result.textContent = roundResult;
+
+    rounds++;
+
+    scoreText.textContent = "Счёт: " + playerScore + " : " + computerScore;
+    roundsText.textContent = "Сыграно раундов: " + rounds;
+
+    let li = document.createElement("li");
+
+    li.textContent = "Раунд " + rounds + ": " +
+        playerChoice + " против " + computerChoice +
+        " — " + roundResult;
+
+    history.append(li);
+
+    if (playerScore === 5) {
+
+        result.textContent = "Ты выиграл всю игру!";
+        result.classList.add("win");
+
+        rock.disabled = true;
+        scissors.disabled = true;
+        paper.disabled = true;
+
+    } else if (computerScore === 5) {
+
+        result.textContent = "Компьютер выиграл всю игру!";
+        result.classList.add("lose");
+
+        rock.disabled = true;
+        scissors.disabled = true;
+        paper.disabled = true;
+    }
+}
+
+rock.addEventListener("click", () => {
+    play("Камень");
+});
+
+scissors.addEventListener("click", () => {
+    play("Ножницы");
+});
+
+paper.addEventListener("click", () => {
+    play("Бумага");
+});
+
+reset.addEventListener("click", () => {
+
+    playerScore = 0;
+    computerScore = 0;
+    rounds = 0;
+
+    playerText.textContent = "Твой выбор:";
+    computerText.textContent = "Выбор компьютера:";
+    result.textContent = "Результат игры";
+
+    scoreText.textContent = "Счёт: 0 : 0";
+    roundsText.textContent = "Сыграно раундов: 0";
+
+    history.textContent = "";
+
+    result.classList.remove("win", "lose", "draw");
+
+    rock.disabled = false;
+    scissors.disabled = false;
+    paper.disabled = false;
+});
+
+
 
 // кр 1 м3
 
 
 
-const nameInput = document.querySelector("#name");
-const priceInput = document.querySelector("#price");
-const add = document.querySelector("#add");
-const clear = document.querySelector("#clear");
-const list = document.querySelector("#list");
-const count = document.querySelector("#count");
-const total = document.querySelector("#total");
-const message = document.querySelector("#message");
+// const nameInput = document.querySelector("#name");
+// const priceInput = document.querySelector("#price");
+// const add = document.querySelector("#add");
+// const clear = document.querySelector("#clear");
+// const list = document.querySelector("#list");
+// const count = document.querySelector("#count");
+// const total = document.querySelector("#total");
+// const message = document.querySelector("#message");
 
-let prices = [];
+// let prices = [];
 
 
-add.addEventListener("click", () => {
+// add.addEventListener("click", () => {
 
-    let name = nameInput.value.trim();
-    let price = Number(priceInput.value);
-
-    
-    if (name === "" || priceInput.value.trim() === "" || isNaN(price) || price <= 0) {
-        message.textContent = "Введите корректные данные";
-        message.classList.remove("success");
-        return;
-    }
-
-    prices.push(price);
+//     let name = nameInput.value.trim();
+//     let price = Number(priceInput.value);
 
     
-    let li = document.createElement("li");
-    li.textContent = name + " — " + price.toFixed(2) + " сом";
-    list.append(li);
+//     if (name === "" || priceInput.value.trim() === "" || isNaN(price) || price <= 0) {
+//         message.textContent = "Введите корректные данные";
+//         message.classList.remove("success");
+//         return;
+//     }
 
-    nameInput.value = "";
-    priceInput.value = "";
-
-    
-    let sum = 0;
-
-    for (let i = 0; i < prices.length; i++) {
-        sum = sum + prices[i];
-    }
+//     prices.push(price);
 
     
-    count.textContent = "Количество товаров: " + prices.length;
-    total.textContent = "Общая стоимость: " + sum.toFixed(2) + " сом";
+//     let li = document.createElement("li");
+//     li.textContent = name + " — " + price.toFixed(2) + " сом";
+//     list.append(li);
+
+//     nameInput.value = "";
+//     priceInput.value = "";
 
     
-    if (sum >= 5000) {
+//     let sum = 0;
 
-        let discount = sum * 0.1;
-        let finalPrice = sum - discount;
+//     for (let i = 0; i < prices.length; i++) {
+//         sum = sum + prices[i];
+//     }
 
-        message.textContent = "Скидка 10%! Итоговая стоимость: " + finalPrice.toFixed(2) + " сом";
-        message.classList.add("success");
+    
+//     count.textContent = "Количество товаров: " + prices.length;
+//     total.textContent = "Общая стоимость: " + sum.toFixed(2) + " сом";
 
-    } else {
-        message.textContent = "Скидка 10% действует от 5000 сом";
-        message.classList.remove("success");
-    }
-});
+    
+//     if (sum >= 5000) {
+
+//         let discount = sum * 0.1;
+//         let finalPrice = sum - discount;
+
+//         message.textContent = "Скидка 10%! Итоговая стоимость: " + finalPrice.toFixed(2) + " сом";
+//         message.classList.add("success");
+
+//     } else {
+//         message.textContent = "Скидка 10% действует от 5000 сом";
+//         message.classList.remove("success");
+//     }
+// });
 
 
-clear.addEventListener("click", () => {
+// clear.addEventListener("click", () => {
 
-    prices = [];
+//     prices = [];
 
-    list.textContent = "";
-    count.textContent = "Количество товаров: 0";
-    total.textContent = "Общая стоимость: 0.00 сом";
-    message.textContent = "";
+//     list.textContent = "";
+//     count.textContent = "Количество товаров: 0";
+//     total.textContent = "Общая стоимость: 0.00 сом";
+//     message.textContent = "";
 
-    message.classList.remove("success");
+//     message.classList.remove("success");
 
-    nameInput.value = "";
-    priceInput.value = "";
-});
+//     nameInput.value = "";
+//     priceInput.value = "";
+// });
 
 
 
