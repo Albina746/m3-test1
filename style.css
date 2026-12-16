@@ -1,0 +1,22 @@
+
+
+* {
+    background-color: lightgreen;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    background-color: lightcyan;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    background-color: lightcyan;
+}
+
+.success {
+    font-weight: bold;
+}
